@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="HappyWan / Black Falcon MCP Server by BeatAPI" width="100%" />
+</p>
+
 # HappyWan / Black Falcon API MCP Server — Claude, Cursor & Windsurf (by BeatAPI)
 
 > **Call Alibaba's HappyWan (`happywan`, #1 on Higgsfield Arena as Black Falcon) directly from Claude Desktop, Claude Code, Cursor, Windsurf, Cline, or any MCP client** — **4–45s 1080p AI video**, **up to 70 omni-modal reference files**, **native synchronized audio**, and **same-endpoint video edit & extend** at **20% off Alibaba Cloud list rates** (from **$0.0353/sec**).
@@ -119,6 +123,25 @@ Once connected to Claude or Cursor, simply ask in plain English:
 - *"Generate an 8-second 720p HappyWan video of a peregrine falcon diving through a sunlit spice market with native wind and market sound."*
 - *"Upload `./hero-character.png` with `happywan_upload_file`, then generate a 12-second 1080p HappyWan clip keeping `@image1` consistent across three shots."*
 - *"Edit `https://.../source.mp4` using `happywan_video_edit` to change the jacket to matte black leather under golden-hour lighting."*
+
+---
+
+## Production Prompt & Workflow Cookbook (HappyWan)
+
+HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-modal reference anchoring (up to 70 files)**. Use these verified patterns on BeatAPI:
+
+### Recipe 1: Multi-Shot 20s Commercial with Native Audio
+> *"Opening wide shot of an artisanal espresso bar at sunrise as steam rises from a copper portafilter (0-6s). Smooth whip-pan to a barista pouring silky latte art in crisp macro slow-motion (6-13s). Pull back to a sunlit walnut counter as morning street ambiance and gentle espresso hiss fade in (13-20s). 35mm cinema lens, natural film grain."*
+- Recommended params: `model: "happywan"`, `duration: 20`, `resolution: "1080p"`, `generate_audio: true` (`$2.824` on BeatAPI vs `$3.53` official list).
+
+### Recipe 2: Character + Motion + Voice Anchoring (`@image1`, `@video1`, `@audio1`)
+- Upload character sheets with `POST /v1/files` and cite them inline:
+  > *"Keep the jacket silhouette and facial likeness from `@image1`, match the handheld Steadicam pacing of `@video1`, and align footsteps and ambient wind to `@audio1`."*
+- Contract rule: whenever `reference_audios` is passed, pair it with at least one visual reference (`reference_images` or `reference_videos`).
+
+### Recipe 3: Same-Endpoint Wardrobe Edit & Seamless Clip Extension
+- **Edit (`task_type: "edit"`)**: Pass `reference_videos: [source_mp4]` + `prompt: "Replace the white linen shirt with matte olive suede while keeping the exact hand motion and studio lighting."`.
+- **Extend (`task_type: "extend"`)**: Pass `reference_videos: [source_mp4]`, `duration: 10`, `aspect_ratio: "adaptive"` to seamlessly continue the final motion vector.
 
 ---
 
