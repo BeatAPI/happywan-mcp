@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "happywan": {
+      "command": "npx",
+      "args": ["-y", "github:BeatAPI/happywan-mcp"],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}

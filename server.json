@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.beatapi/happywan-mcp",
+  "description": "Generate, edit, and extend 4–45s 1080p AI videos with native audio and up to 70 omni-modal references using Alibaba HappyWan (Black Falcon) via BeatAPI — 20% off official list.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/BeatAPI/happywan-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@beatapi/happywan-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BEATAPI_API_KEY",
+          "description": "Your BeatAPI Bearer API key from https://beatapi.io/dashboard/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "BEATAPI_BASE_URL",
+          "description": "Optional BeatAPI gateway URL (defaults to https://api.beatapi.io)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

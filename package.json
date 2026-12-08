@@ -1,0 +1,61 @@
+{
+  "name": "@beatapi/happywan-mcp",
+  "version": "1.0.0",
+  "description": "Official BeatAPI MCP server for Alibaba HappyWan (Black Falcon, #1 on Arena): 4–45s 1080p AI video, up to 70 omni-modal references, native audio, video edit & extend — 20% off official list.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "happywan-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "test": "npm run build && node --test test/server.test.mjs",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "happywan",
+    "happywan-api",
+    "black-falcon",
+    "alibaba-wan",
+    "ai-video",
+    "text-to-video",
+    "image-to-video",
+    "video-editing",
+    "beatapi",
+    "claude",
+    "cursor"
+  ],
+  "author": "BeatAPI <support@beatapi.io>",
+  "license": "MIT",
+  "homepage": "https://beatapi.io/happywan-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/happywan-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BeatAPI/happywan-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

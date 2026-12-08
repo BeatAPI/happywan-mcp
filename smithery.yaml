@@ -1,0 +1,28 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiKey
+    properties:
+      apiKey:
+        type: string
+        title: BeatAPI API Key
+        description: Your BeatAPI API key from https://beatapi.io/dashboard/api-keys
+        format: password
+      baseUrl:
+        type: string
+        title: BeatAPI Gateway URL
+        description: Optional custom gateway URL (defaults to https://api.beatapi.io)
+        default: https://api.beatapi.io
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        BEATAPI_API_KEY: config.apiKey,
+        ...(config.baseUrl ? { BEATAPI_BASE_URL: config.baseUrl } : {})
+      }
+    })
+  exampleConfig:
+    apiKey: "sk-your-beatapi-key"
