@@ -118,6 +118,9 @@ Once connected to Claude or Cursor, simply ask in plain English:
 
 ## Related BeatAPI Repositories
 
+- [BeatAPI/happywan-comfyui](https://github.com/BeatAPI/happywan-comfyui) — Zero-dependency ComfyUI custom nodes for HappyWan (Text/Image/Reference to Video, Video Edit & Extend).
+- [BeatAPI/n8n-nodes-happywan](https://github.com/BeatAPI/n8n-nodes-happywan) — n8n community node for automating HappyWan video generation & task polling via BeatAPI.
+- [BeatAPI/happywan-api](https://github.com/BeatAPI/happywan-api) — Python, Node.js, and cURL starter kit + zero-key cost estimator for HappyWan API.
 - [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts) — 150+ verified HappyWan & Black Falcon video examples and creator-published prompts.
 - [BeatAPI/beatapi-cli](https://github.com/BeatAPI/beatapi-cli) — Official CLI and TypeScript SDK for BeatAPI.
 - [BeatAPI/beatapi-skill](https://github.com/BeatAPI/beatapi-skill) — Official Agent Skill for routing models, data, and tools via BeatAPI.
