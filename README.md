@@ -161,8 +161,8 @@ Yes. The server boots cleanly with no key configured (passing Glama and local MC
 ### 5. Do I get charged if a HappyWan task fails or is blocked by moderation?
 No. BeatAPI automatically refunds 100% of failed or canceled jobs to your balance.
 
-### 6. How does HappyWan relate to Wan 4.0?
-Alibaba's ATH lab united the Wan and HappyHorse lines into **HappyWan** (`happywan`) as its fourth-generation flagship model. If you also need legacy `wan-3.0` / `wan-3.0-prime`, see [BeatAPI/wan-4-mcp](https://github.com/BeatAPI/wan-4-mcp).
+### 6. How does HappyWan relate to the Wan 3.0 lineup?
+Alibaba's ATH lab united the Wan and HappyHorse lines into **HappyWan** (`happywan`) as its next-generation flagship video model. If you also need legacy `wan-3.0` / `wan-3.0-prime`, see [beatapi.io/wan-3-0-api](https://beatapi.io/wan-3-0-api) or browse all models at [beatapi.io/models](https://beatapi.io/models).
 
 ---
 
