@@ -1,0 +1,13 @@
+{
+  "name": "happywan-mcp",
+  "description": "BeatAPI MCP server for Alibaba HappyWan (Black Falcon): 4-45s 1080p AI video, up to 70 omni-modal reference files, native audio, and same-endpoint edit & extend at 20% off list.",
+  "version": "1.0.0",
+  "author": {
+    "name": "BeatAPI",
+    "url": "https://beatapi.io"
+  },
+  "homepage": "https://beatapi.io/happywan-api",
+  "repository": "https://github.com/BeatAPI/happywan-mcp",
+  "license": "MIT",
+  "categories": ["AI", "Video Generation", "MCP"]
+}

@@ -1,7 +1,9 @@
-# HappyWan API MCP Server (by BeatAPI)
+# HappyWan / Black Falcon API MCP Server — Claude, Cursor & Windsurf (by BeatAPI)
 
 > **Call Alibaba's HappyWan (`happywan`, #1 on Higgsfield Arena as Black Falcon) directly from Claude Desktop, Claude Code, Cursor, Windsurf, Cline, or any MCP client** — **4–45s 1080p AI video**, **up to 70 omni-modal reference files**, **native synchronized audio**, and **same-endpoint video edit & extend** at **20% off Alibaba Cloud list rates** (from **$0.0353/sec**).
 
+[![CI](https://github.com/BeatAPI/happywan-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/happywan-mcp/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/BeatAPI/happywan-mcp?style=flat-square&color=1258ff)](https://github.com/BeatAPI/happywan-mcp/releases)
 [![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/happywan-api)
 [![MCP Compatible](https://img.shields.io/badge/MCP-1.0%20Compatible-22c55e?style=flat-square)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
@@ -9,6 +11,21 @@
 - **HappyWan API Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api)
 - **150+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A["Claude / Cursor / Windsurf / Cline"] --> B["BeatAPI HappyWan MCP Server"]
+  B -->|"Optional local media"| C["POST /v1/files"]
+  C -->|"Public HTTPS URL"| B
+  B -->|"Idempotency-Key + model=happywan"| D["POST /v1/videos/tasks"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
+  E -->|"failed / moderated"| G["100% Automatic Refund"]
+```
 
 ---
 
@@ -113,6 +130,39 @@ Once connected to Claude or Cursor, simply ask in plain English:
 | `BEATAPI_BASE_URL` | `https://api.beatapi.io` | BeatAPI gateway base URL. |
 | `MCP_TRANSPORT` | `stdio` | Set to `http` (or pass `--http`) to run Streamable HTTP MCP at `/mcp`. |
 | `PORT` | `8000` | HTTP port when running in Streamable HTTP mode. |
+
+---
+
+## Troubleshooting & HTTP Status Codes
+
+| HTTP Status | Meaning | How to Fix |
+| --- | --- | --- |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `402 Payment Required` | Insufficient funded USD balance | HappyWan requires a funded USD balance (signup welcome credits do not cover HappyWan). |
+| `413 / 415` | File size limit or MIME mismatch | Keep images/audio ≤ 50 MB and videos ≤ 100 MB when uploading through `happywan_upload_file`. |
+| `422 Unprocessable Entity` | Contract validation error | Ensure duration is 4–45s and any `reference_audios` is paired with at least one visual reference. |
+| `429 Too Many Requests` | Short-term burst rate limit hit | Respect `Retry-After`; BeatAPI deduplicates retries safely via `Idempotency-Key`. |
+| `status: "failed"` | Upstream render or safety rejection | Inspect `error.message`; BeatAPI refunds 100% of failed jobs automatically. |
+
+## Frequently Asked Questions (FAQ)
+
+### 1. Is HappyWan (Black Falcon) live on BeatAPI right now?
+Yes. `happywan` is live in production on BeatAPI (`POST /v1/videos/tasks`) at **20% off Alibaba Cloud list rates** ($0.0353/s 480p, $0.0706/s 720p, $0.1412/s 1080p).
+
+### 2. How many reference files can I pass in one HappyWan generation?
+Up to **70 omni-modal files** in a single request: 50 images (`reference_images`), 10 videos (`reference_videos`), and 10 audio files (`reference_audios`), referenced inline as `@image1`, `@video1`, `@audio1`.
+
+### 3. Does HappyWan support video editing and video extension on the same API?
+Yes. Use `happywan_video_edit` (`task_type: "edit"`) to change wardrobe, props, lighting, or style while preserving motion, or `happywan_video_extend` (`task_type: "extend"`) to continue a clip by 4–45 new seconds.
+
+### 4. Can I test this MCP server before adding a BeatAPI API key?
+Yes. The server boots cleanly with no key configured (passing Glama and local MCP checks) and `happywan_pricing_and_specs` runs offline to estimate exact clip costs.
+
+### 5. Do I get charged if a HappyWan task fails or is blocked by moderation?
+No. BeatAPI automatically refunds 100% of failed or canceled jobs to your balance.
+
+### 6. How does HappyWan relate to Wan 4.0?
+Alibaba's ATH lab united the Wan and HappyHorse lines into **HappyWan** (`happywan`) as its fourth-generation flagship model. If you also need legacy `wan-3.0` / `wan-3.0-prime`, see [BeatAPI/wan-4-mcp](https://github.com/BeatAPI/wan-4-mcp).
 
 ---
 
