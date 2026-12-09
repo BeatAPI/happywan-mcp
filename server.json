@@ -1,32 +1,36 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/happywan-mcp",
-  "description": "HappyWan (Black Falcon) MCP server on BeatAPI: 4-45s 1080p video, 70 refs, edit & extend.",
+  "title": "HappyWan (Black Falcon) Video MCP — BeatAPI",
+  "description": "HappyWan (Black Falcon) MCP on BeatAPI: 4-45s 1080p video, 70 refs, edit & extend.",
+  "websiteUrl": "https://beatapi.io/happywan-api",
+  "icons": [
+    {
+      "src": "https://beatapi.io/logo-light.png",
+      "mimeType": "image/png",
+      "theme": "light"
+    },
+    {
+      "src": "https://beatapi.io/logo-dark.png",
+      "mimeType": "image/png",
+      "theme": "dark"
+    }
+  ],
   "repository": {
     "url": "https://github.com/BeatAPI/happywan-mcp",
     "source": "github"
   },
   "version": "1.2.0",
-  "packages": [
+  "remotes": [
     {
-      "registryType": "npm",
-      "identifier": "@beatapi/happywan-mcp",
-      "version": "1.2.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
+      "type": "streamable-http",
+      "url": "https://beatapi.io/mcp",
+      "headers": [
         {
-          "name": "BEATAPI_API_KEY",
-          "description": "Your BeatAPI Bearer API key from https://beatapi.io/dashboard/apikeys",
+          "name": "Authorization",
+          "description": "Bearer <BEATAPI_API_KEY> from https://beatapi.io/dashboard/apikeys",
           "isRequired": true,
           "isSecret": true
-        },
-        {
-          "name": "BEATAPI_BASE_URL",
-          "description": "Optional BeatAPI gateway URL (defaults to https://api.beatapi.io)",
-          "isRequired": false,
-          "isSecret": false
         }
       ]
     }
