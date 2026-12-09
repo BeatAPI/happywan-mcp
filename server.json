@@ -20,7 +20,31 @@
     "url": "https://github.com/BeatAPI/happywan-mcp",
     "source": "github"
   },
-  "version": "1.2.0",
+  "version": "1.2.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@beatapi/happywan-mcp",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BEATAPI_API_KEY",
+          "description": "Your BeatAPI Bearer API key from https://beatapi.io/dashboard/apikeys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "BEATAPI_BASE_URL",
+          "description": "Optional BeatAPI gateway URL (defaults to https://api.beatapi.io)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
