@@ -5,7 +5,7 @@
  * [PROTOCOL]: Update this header on change
  */
 export const SERVER_NAME = 'beatapi-happywan-mcp';
-export const SERVER_VERSION = '1.0.0';
+export const SERVER_VERSION = '1.2.0';
 export const DEFAULT_BASE_URL = 'https://api.beatapi.io';
 export const DEFAULT_POLL_INTERVAL_SECONDS = 8;
 export const DEFAULT_POLL_TIMEOUT_SECONDS = 600;
@@ -64,7 +64,7 @@ export const HAPPYWAN_SPECS = {
   ],
   docsUrl: 'https://beatapi.io/happywan-api',
   promptsUrl: 'https://beatapi.io/happywan-prompts',
-  apiKeysUrl: 'https://beatapi.io/dashboard/api-keys',
+  apiKeysUrl: 'https://beatapi.io/dashboard/apikeys',
 } as const;
 
 export function estimateHappyWanCost(params: {

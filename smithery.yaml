@@ -8,7 +8,7 @@ startCommand:
       apiKey:
         type: string
         title: BeatAPI API Key
-        description: Your BeatAPI API key from https://beatapi.io/dashboard/api-keys
+        description: Your BeatAPI API key from https://beatapi.io/dashboard/apikeys
         format: password
       baseUrl:
         type: string

@@ -4,7 +4,7 @@
 
 - Never hardcode `BEATAPI_API_KEY` inside source files, workflow JSONs, or container images.
 - Store keys in environment variables (`BEATAPI_API_KEY`), n8n encrypted credentials, or secret managers.
-- Rotate compromised keys immediately at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys).
+- Rotate compromised keys immediately at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys).
 
 ## Reporting a Vulnerability
 

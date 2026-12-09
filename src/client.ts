@@ -93,7 +93,7 @@ export class BeatApiClient {
     const key = resolveApiKey(this.apiKeyOverride);
     if (!key) {
       throw new BeatApiError(
-        'BEATAPI_API_KEY is not set. Create a Bearer API key at https://beatapi.io/dashboard/api-keys and pass it in your MCP server env (BEATAPI_API_KEY).',
+        'BEATAPI_API_KEY is not set. Create a Bearer API key at https://beatapi.io/dashboard/apikeys and pass it in your MCP server env (BEATAPI_API_KEY).',
         401,
         'missing_api_key',
       );

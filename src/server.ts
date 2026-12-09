@@ -132,7 +132,7 @@ async function submitAndMaybeWait(
   return okJson(formatTaskSummary(finished));
 }
 
-export function createHappyWanMcpServer(options?: { apiKey?: string; baseUrl?: string }): McpServer {
+export function createHappyWanMcpServer(options?: { apiKey?: string; baseUrl?: string; localUploads?: boolean }): McpServer {
   const client = new BeatApiClient(options);
   const server = new McpServer({
     name: SERVER_NAME,
@@ -426,21 +426,23 @@ export function createHappyWanMcpServer(options?: { apiKey?: string; baseUrl?: s
   );
 
   // 7. Upload Local Media File to BeatAPI /v1/files
-  server.tool(
-    'happywan_upload_file',
-    'Upload a local image (png/jpg/webp ≤50MB), audio (mp3/wav/aac/m4a ≤50MB), or video (mp4/mov ≤100MB) file to BeatAPI POST /v1/files and get back a public HTTPS URL for HappyWan inputs.',
-    {
-      file_path: z.string().min(1).describe('Absolute or relative path to the local media file to upload.'),
-    },
-    async (args) => {
-      try {
-        const uploaded = await client.uploadLocalFile(args.file_path);
-        return okJson(uploaded);
-      } catch (err) {
-        return errResult(err);
-      }
-    },
-  );
+  if (options?.localUploads !== false) {
+    server.tool(
+      'happywan_upload_file',
+      'Upload a local image (png/jpg/webp ≤50MB), audio (mp3/wav/aac/m4a ≤50MB), or video (mp4/mov ≤100MB) file to BeatAPI POST /v1/files and get back a public HTTPS URL for HappyWan inputs.',
+      {
+        file_path: z.string().min(1).describe('Absolute or relative path to the local media file to upload.'),
+      },
+      async (args) => {
+        try {
+          const uploaded = await client.uploadLocalFile(args.file_path);
+          return okJson(uploaded);
+        } catch (err) {
+          return errResult(err);
+        }
+      },
+    );
+  }
 
   // 8. Pricing, Cost Estimator & Specs (works with ZERO API key — great for pre-flight checks & directory inspection)
   server.tool(

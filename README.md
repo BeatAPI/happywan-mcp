@@ -12,9 +12,11 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-1.0%20Compatible-22c55e?style=flat-square)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
+**[Connect to Hosted MCP](https://beatapi.io/mcp)** in any Streamable HTTP client with a private Bearer credential, or run this local MCP server for model-specific tools and offline pricing inspection. [Client setup guide](https://docs.beatapi.io/integrations/mcp)
+
 - **HappyWan API Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api)
-- **150+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **200+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ---
 
@@ -65,7 +67,7 @@ flowchart LR
 
 ## Quick Start
 
-Get your API key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). HappyWan requires a funded USD balance (signup welcome credits do not cover HappyWan).
+Get your API key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). HappyWan requires a funded USD balance (signup welcome credits do not cover HappyWan).
 
 ### Claude Desktop / Cursor / Windsurf / Cline (`mcp.json`)
 
@@ -110,7 +112,7 @@ docker build -t beatapi-happywan-mcp .
 docker run --rm -i -e BEATAPI_API_KEY="$BEATAPI_API_KEY" beatapi-happywan-mcp
 
 # Streamable HTTP MCP mode (remote / Smithery / web gateways)
-docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http -e BEATAPI_API_KEY="$BEATAPI_API_KEY" beatapi-happywan-mcp
+docker run --rm -p 127.0.0.1:8000:8000 -e MCP_TRANSPORT=http beatapi-happywan-mcp
 ```
 
 ---
@@ -149,7 +151,7 @@ HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-moda
 
 | Environment Variable | Default | Description |
 | --- | --- | --- |
-| `BEATAPI_API_KEY` | *(required for generation)* | Your BeatAPI Bearer key from [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). Read-only `happywan_pricing_and_specs` works without a key. |
+| `BEATAPI_API_KEY` | *(required for generation)* | Your BeatAPI Bearer key from [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). Read-only `happywan_pricing_and_specs` works without a key. |
 | `BEATAPI_BASE_URL` | `https://api.beatapi.io` | BeatAPI gateway base URL. |
 | `MCP_TRANSPORT` | `stdio` | Set to `http` (or pass `--http`) to run Streamable HTTP MCP at `/mcp`. |
 | `PORT` | `8000` | HTTP port when running in Streamable HTTP mode. |
@@ -160,7 +162,7 @@ HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-moda
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient funded USD balance | HappyWan requires a funded USD balance (signup welcome credits do not cover HappyWan). |
 | `413 / 415` | File size limit or MIME mismatch | Keep images/audio ≤ 50 MB and videos ≤ 100 MB when uploading through `happywan_upload_file`. |
 | `422 Unprocessable Entity` | Contract validation error | Ensure duration is 4–45s and any `reference_audios` is paired with at least one visual reference. |
@@ -191,10 +193,13 @@ Alibaba's ATH lab united the Wan and HappyHorse lines into **HappyWan** (`happyw
 
 ## Related BeatAPI Repositories
 
+- **HappyWan Overview Guide:** [beatapi.io/blog/what-is-happywan](https://beatapi.io/blog/what-is-happywan)
+- **HappyWan Pricing Breakdown (5 Locales):** [beatapi.io/blog/happywan-api-pricing](https://beatapi.io/blog/happywan-api-pricing)
+- **HappyWan vs Seedance 2.5 Comparison:** [beatapi.io/blog/happywan-vs-seedance-2-5](https://beatapi.io/blog/happywan-vs-seedance-2-5)
 - [BeatAPI/happywan-comfyui](https://github.com/BeatAPI/happywan-comfyui) — Zero-dependency ComfyUI custom nodes for HappyWan (Text/Image/Reference to Video, Video Edit & Extend).
 - [BeatAPI/n8n-nodes-happywan](https://github.com/BeatAPI/n8n-nodes-happywan) — n8n community node for automating HappyWan video generation & task polling via BeatAPI.
 - [BeatAPI/happywan-api](https://github.com/BeatAPI/happywan-api) — Python, Node.js, and cURL starter kit + zero-key cost estimator for HappyWan API.
-- [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts) — 150+ verified HappyWan & Black Falcon video examples and creator-published prompts.
+- [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts) — 200+ verified HappyWan & Black Falcon video examples and creator-published prompts.
 - [BeatAPI/beatapi-cli](https://github.com/BeatAPI/beatapi-cli) — Official CLI and TypeScript SDK for BeatAPI.
 - [BeatAPI/beatapi-skill](https://github.com/BeatAPI/beatapi-skill) — Official Agent Skill for routing models, data, and tools via BeatAPI.
 
