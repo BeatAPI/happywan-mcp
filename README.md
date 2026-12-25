@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp">
+  <a href="https://beatapi.io/happywan-api?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp">
     <img src="assets/banner.svg" alt="HappyWan / Black Falcon MCP Server by BeatAPI" width="100%" />
   </a>
 </p>
@@ -15,17 +15,17 @@
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-Listed-6366f1?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.BeatAPI%2Fhappywan-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-**[HappyWan API](https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp) · [200+ Prompts Gallery (Web)](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp) · [Prompt Gallery (GitHub)](https://github.com/BeatAPI/awesome-happywan-prompts) · [API Starter Kit](https://github.com/BeatAPI/happywan-api) · [ComfyUI Nodes](https://github.com/BeatAPI/happywan-comfyui) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-happywan)**
+**[HappyWan API](https://beatapi.io/happywan-api?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp) · [200+ Prompts Gallery (Web)](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp) · [Prompt Gallery (GitHub)](https://github.com/BeatAPI/awesome-happywan-prompts) · [API Starter Kit](https://github.com/BeatAPI/happywan-api) · [ComfyUI Nodes](https://github.com/BeatAPI/happywan-comfyui) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-happywan)**
 
 [![HappyWan API Pricing Compared: $6.35 vs $9.00 for 45s 1080p](https://img.youtube.com/vi/Qnx6AUbfR9Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=Qnx6AUbfR9Y)
 
-**Watch & Listen:** [YouTube Video](https://www.youtube.com/watch?v=Qnx6AUbfR9Y) · [Listen on Spotify (EP03)](https://open.spotify.com/episode/2kii9XG2Zqzkv6Bv00CXoa) · [200+ Live Prompts Gallery](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp)
+**Watch & Listen:** [YouTube Video](https://www.youtube.com/watch?v=Qnx6AUbfR9Y) · [Listen on Spotify (EP03)](https://open.spotify.com/episode/2kii9XG2Zqzkv6Bv00CXoa) · [200+ Live Prompts Gallery](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp)
 
 **[Connect to Hosted MCP](https://beatapi.io/mcp)** in any Streamable HTTP client with a private Bearer credential, or run this local MCP server for model-specific tools and offline pricing inspection. [Client setup guide](https://beatapi.io/docs/integrations/mcp)
 
-- **HappyWan API Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp)
-- **200+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=readme&utm_campaign=happywan-mcp)
+- **HappyWan API Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp)
+- **200+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=happywan-mcp)
 
 ---
 
